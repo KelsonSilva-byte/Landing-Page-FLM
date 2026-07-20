@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Saúde para Terceira Idade em São Paulo | Grupo FLM</title>
+    <meta name="description" content="Encontre um plano de saúde para a terceira idade em São Paulo. Compare rede, valores, carências e condições com orientação personalizada do Grupo FLM.">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-clear: #f8fafc;
+            --navy-primary: #0f172a;
+            --navy-secondary: #25273d;
+            --accent-red: #dc2626;
+            --accent-red-hover: #b91c1c;
+            --text-dark: #141f2e;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-clear);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Botoes Grandes e Acessiveis */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-red);
+            color: #ffffff;
+            padding: 18px 36px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-red-hover);
+        }
+
+        /* SEÇÃO 1 - Hero */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-support {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--navy-secondary);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            color: var(--navy-primary);
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 32px;
+            color: var(--text-dark);
+        }
+
+        .hero-ctas {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .hero-meta {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* SEÇÃO 2 & 3 - Analise e Diferenciais */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .bg-white { background-color: #ffffff; }
+
+        .section-header {
+            max-width: 700px;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--navy-primary);
+            margin-bottom: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--bg-clear);
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .card h3 {
+            color: var(--navy-primary);
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        /* SEÇÃO 6 - Como funciona */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .step-box {
+            position: relative;
+            padding: 24px;
+            background: #ffffff;
+            border-radius: 12px;
+            border-left: 4px solid var(--navy-secondary);
+        }
+
+        .step-num {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-red);
+            margin-bottom: 8px;
+        }
+
+        /* SEÇÃO 8 - Formulario */
+        .form-section {
+            background-color: var(--navy-primary);
+            color: #ffffff;
+        }
+
+        .form-section h2 { color: #ffffff; margin-bottom: 12px; }
+        .form-section p { color: #94a3b8; margin-bottom: 32px; }
+
+        .lead-form {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            color: var(--navy-primary);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            background-color: var(--bg-clear);
+        }
+
+        .dependent-section {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px dashed var(--border-color);
+        }
+
+        .dependent-title {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy-secondary);
+        }
+
+        .consent-text {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 16px;
+            line-height: 1.4;
+        }
+
+        /* WhatsApp Fixo */
+        .whatsapp-fixed {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #25d366;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Rodapé Legal */
+        footer {
+            background-color: #020617;
+            color: #64748b;
+            padding: 40px 0;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+            .hero h1 { font-size: 2.2rem; }
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Flutuante Prioritário -->
+    <a href="https://wa.me" class="whatsapp-fixed" id="cta-whatsapp-floating" target="_blank">
+        Falar no WhatsApp
+    </a>
+
+    <!-- SEÇÃO 1: Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-support">Plano de Saúde para a Terceira Idade em São Paulo</div>
+                <h1>Cuidado e segurança para viver bem cada fase da vida.</h1>
+                <p class="hero-subtitle">Ajudamos você a encontrar um plano de saúde adequado para si, seus pais ou familiares, considerando idade, região, rede médica, necessidades de atendimento e orçamento.</p>
+                <div class="hero-ctas">
+                    <a href="#formulario" class="btn" id="cta-hero-form">Receber uma análise personalizada</a>
+                    <a href="https://wa.me" class="btn" style="background-color: var(--navy-secondary);" id="cta-hero-whatsapp" target="_blank">Falar com um especialista</a>
+                </div>
+                <p class="hero-meta">Atendimento humano | Opções individuais e familiares | Cotação sem compromisso</p>
+            </div>
+            <div class="hero-image">
+                <!-- Substitua pela imagem real aprovada pelo cliente -->
+                <img src="image.png" alt="Casal maduro ativo e sorridente caminhando ao ar livre em São Paulo">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SEÇÃO 2 & 3: O que deve ser analisado -->
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>Na terceira idade, não basta comparar apenas o preço.</h2>
+                <p>A escolha de um plano de saúde precisa considerar quais hospitais e unidades estão próximos, como funciona o atendimento, quais especialistas estão disponíveis e quais são as regras do contrato.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Rede próxima da residência</h3>
+                    <p>Hospitais, prontos atendimentos, clínicas e laboratórios disponíveis na região.</p>
+                </div>
+                <div class="card">
+                    <h3>Especialidades importantes</h3>
+                    <p>Necessidade de acompanhamento com cardiologistas, geriatras, ortopedistas e outros profissionais.</p>
+                </div>
+                <div class="card">
+                    <h3>Atendimento contínuo</h3>
+                    <p>Opções com modelos de cuidado integrado, acompanhamento preventivo e coordenação médica.</p>
+                </div>
+                <div class="card">
+                    <h3>Tipo de contratação</h3>
+                    <p>Diferenças entre plano individual, familiar, coletivo por adesão ou empresarial, quando disponíveis.</p>
+                </div>
+                <div class="card">
+                    <h3>Coparticipação</h3>
+                    <p>Existência de cobrança adicional pelo uso e possível impacto no orçamento.</p>
+                </div>
+                <div class="card">
+                    <h3>Carências</h3>
+                    <p>Análise do plano atual e das possibilidades de redução ou aproveitamento, conforme as regras aplicáveis.</p>
+                </div>
+                <div class="card">
+                    <h3>Reajustes</h3>
+                    <p>Explicação sobre reajustes anuais e regras relacionadas às faixas etárias.</p>
+                </div>
+                <div class="card">
+                    <h3>Acomodação e cobertura</h3>
+                    <p>Comparação entre enfermaria, apartamento, área de atendimento e demais características.</p>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <a href="#formulario" class="btn" id="cta-analise-meio">Quero receber uma orientação</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4 & 5: Para quem é a solução -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Planos pensados para o público maduro.</h2>
+                <p>Conforme o perfil, a idade e a região de residência, poderão ser avaliadas opções com prazos previsíveis e atendimento focado.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Para quem procura o próprio plano</h3>
+                    <p>Orientação clara para comparar rede, atendimento, preço e condições.</p>
+                </div>
+                <div class="card">
+                    <h3>Para filhos e familiares</h3>
+                    <p>Apoio para encontrar uma opção adequada para pais, avós ou outros familiares.</p>
+                </div>
+                <div class="card">
+                    <h3>Para casais</h3>
+                    <p>Análise conjunta das necessidades e alternativas disponíveis para duas pessoas.</p>
+                </div>
+                <div class="card">
+                    <h3>Para quem já possui um plano</h3>
+                    <p>Avaliação da possibilidade de troca, redução de carências e comparação da rede atual.</p>
+                </div>
+                <div class="card">
+                    <h3>Para quem está sem cobertura</h3>
+                    <p>Orientação sobre contratação, prazos de carência e início de utilização.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 6: Como funciona -->
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>Como funciona</h2>
+                <p>Passo a passo simples para encontrar a melhor alternativa.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-box">
+                    <div class="step-num">1</div>
+                    <strong>Conte-nos o perfil</strong>
+                    <p>O cliente informa idade, cidade, bairro, plano atual e principais necessidades de atendimento.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">2</div>
+                    <strong>Mapeamos as alternativas</strong>
+                    <p>A equipe analisa as opções disponíveis para a região e para o perfil informado.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">3</div>
+                    <strong>Explicamos as diferenças</strong>
+                    <p>O cliente recebe uma comparação clara de rede, valores, carências, coparticipação e condições.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">4</div>
+                    <strong>Acompanhamos a contratação</strong>
+                    <p>Após a escolha, orientamos o preenchimento, a documentação e a implantação do plano.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 8: Formulario de Conversao -->
+    <section class="section-padding form-section" id="formulario">
+        <div class="container">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto; margin-bottom: 40px;">
+                <h2>Encontre uma opção adequada para sua família.</h2>
+                <p>Preencha as informações abaixo. Um especialista entrará em contato para entender melhor o perfil e apresentar as alternativas disponíveis.</p>
+            </div>
+
+            <form class="lead-form" id="main-lead-form">
+                <div class="form-group">
+                    <label for="nome">Nome *</label>
+                    <input type="text" id="nome" required placeholder="Seu nome completo">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="whatsapp">Telefone / WhatsApp *</label>
+                        <input type="tel" id="whatsapp" required placeholder="(11) 99999-9999">
+                    </div>
+                    <div class="form-group">
+                        <label for="cidade">Cidade *</label>
+                        <input type="text" id="cidade" required placeholder="São Paulo">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bairro">Bairro ou CEP *</label>
+                        <input type="text" id="bairro" required placeholder="Ex: Centro">
+                    </div>
+                    <div class="form-group">
+                        <label for="finalidade">Para quem é o plano? *</label>
+                        <select id="finalidade" required onchange="toggleDependentes()">
+                            <option value="mim">Para mim</option>
+                            <option value="pais">Para meus pais</option>
+                            <option value="familiar">Para um familiar</option>
+                            <option value="casal">Para um casal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="idade1">Idade da pessoa ou das pessoas *</label>
+                    <input type="text" id="idade1" required placeholder="Ex: 65 anos / 65 e 62 anos">
+                </div>
+
+                <div class="form-group">
+                    <label for="plano_atual">Possui plano atualmente? *</label>
+                    <select id="plano_atual" required>
+                        <option value="nao">Não</option>
+                        <option value="sim">Sim</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 12px;" id="btn-submit-form">
+                    Receber análise personalizada
+                </button>
+
+                <p class="consent-text">
+                    Ao enviar, você concorda em ser contatado para receber informações relacionadas à sua solicitação. Consulte nossa Política de Privacidade.
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 9: Perguntas Frequentes -->
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>Perguntas frequentes</h2>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+                <div>
+                    <strong style="display:block; margin-bottom:4px; color:var(--navy-primary);">Posso contratar um plano para meus pais?</strong>
+                    <p>Sim. Filhos e familiares podem solicitar uma análise e ajudar na contratação. Os documentos e as assinaturas do beneficiário ou responsável serão orientados durante o processo.</p>
+                </div>
+                <div>
+                    <strong style="display:block; margin-bottom:4px; color:var(--navy-primary);">Existem planos individuais para a terceira idade?</strong>
+                    <p>Existem alternativas individuais e familiares, mas a disponibilidade varia conforme a cidade, a idade e os produtos em comercialização.</p>
+                </div>
+                <div>
+                    <strong style="display:block; margin-bottom:4px; color:var(--navy-primary);">Todos os planos possuem coparticipação?</strong>
+                    <p>Não. Existem opções com e sem coparticipação. A melhor alternativa depende da frequência de utilização e do orçamento disponível.</p>
+                </div>
+                <div>
+                    <strong style="display:block; margin-bottom:4px; color:var(--navy-primary);">É possível aproveitar as carências do plano atual?</strong>
+                    <p>Dependendo do plano anterior, do tempo de permanência e das regras do novo produto, poderá existir redução ou aproveitamento de carências. Cada caso precisa ser analisado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 10: CTA Final -->
+    <section class="section-padding" style="text-align: center; background: #ffffff; border-top: 1px solid var(--border-color);">
+        <div class="container">
+            <h2 style="color: var(--navy-primary); margin-bottom: 8px;">Escolher bem agora faz diferença no cuidado de todos os dias.</h2>
+            <p style="margin-bottom: 24px;">Conte-nos para quem é o plano e receba uma análise personalizada das opções disponíveis em São Paulo.</p>
+            <div style="display: flex; flex-direction: column; gap: 16px; max-width: 400px; margin: 0 auto;">
+                <a href="#formulario" class="btn">Receber análise personalizada</a>
+                <a href="https://wa.me" class="btn" style="background-color: var(--navy-secondary);" target="_blank">Falar pelo WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé Legal -->
+    <footer>
+        <div class="container">
+            <p style="margin-bottom: 16px;">Valores, rede de atendimento, área de comercialização, carências, coparticipação, reajustes e demais condições dependem do produto escolhido e das regras vigentes no momento da contratação. A apresentação de alternativas não representa garantia de aceitação ou manutenção das condições comerciais.</p>
+            <p>&copy; 2026 Grupo FLM. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleDependentes() {
+            // Função estruturada para manipulação futura de campos dinâmicos
+        }
+
+        document.getElementById('main-lead-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Análise solicitada com sucesso! Nossa equipe entrará em contato em breve.');
+        });
+    </script>
+    <script>
+        // URL DO SEU CRM (Insira o link do seu Webhook do Zapier, Make, RD Station, etc.)
+        const URL_WEBHOOK_CRM = "https://hook.us2.make.com/6g9zqoks21pknaw98grad6ctha1vyfh6";
+
+        function toggleDependentes() {
+            // Função disponível caso queira reativar a separação visual de idades no futuro
+        }
+
+        // 1. EVENTO: Rastreamento de Cliques nos botões do WhatsApp
+        document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+            link.addEventListener('click', function() {
+                // Notifica o Google Analytics 4 (GA4)
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'click', { 'event_category': 'WhatsApp', 'event_label': this.id });
+                }
+                // Notifica o Meta Pixel (Evento Customizado)
+                if (typeof fbq !== 'undefined') {
+                    fbq('trackCustom', 'Clique_WhatsApp', { botao_id: this.id });
+                }
+            });
+        });
+
+        // 2. EVENTO & INTEGRAÇÃO: Envio do Formulário para o CRM
+        document.getElementById('main-lead-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const botaoSubmit = document.getElementById('btn-submit-form');
+            botaoSubmit.disabled = true;
+            botaoSubmit.innerText = "Enviando dados...";
+
+            // Organiza os dados capturados exatamente como o comercial precisa receber
+            const dadosLead = {
+                data_cadastro: new Date().toLocaleString('pt-BR'),
+                origem: window.location.href,
+                nome: document.getElementById('nome').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                cidade: document.getElementById('cidade').value,
+                bairro: document.getElementById('bairro').value,
+                perfil_plano: document.getElementById('finalidade').value,
+                idades_informadas: document.getElementById('idade1').value,
+                possui_plano_atual: document.getElementById('plano_atual').value
+            };
+
+            try {
+                // Envia as informações para o seu CRM em segundo plano via JSON
+                const response = await fetch(URL_WEBHOOK_CRM, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dadosLead)
+                });
+
+                // 3. EVENTO: Dispara conversões de sucesso caso o CRM receba os dados
+                if (typeof fbq !== 'undefined') {
+                    fbq('track', 'Lead', { content_name: 'Lead Terceira Idade SP' });
+                }
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'generate_lead', { 'currency': 'BRL', 'value': 1.0 });
+                }
+
+                alert('Análise solicitada com sucesso! Um consultor entrará em contato em breve.');
+                document.getElementById('main-lead-form').reset();
+
+            } catch (error) {
+                console.error('Erro na integração:', error);
+                alert('Ocorreu um problema ao enviar os dados. Por favor, tente falar conosco diretamente pelo botão do WhatsApp.');
+            } finally {
+                botaoSubmit.disabled = false;
+                botaoSubmit.innerText = "Receber análise personalizada";
+            }
+        });
+    </script>
+
+
+</body>
+</html>
